@@ -1,0 +1,205 @@
+:root {
+    /* Brand Colors */
+    --primary-red: #E63946;
+    --deep-black: #1D3557;
+    --healing-orange: #F4A261;
+    --artistic-turquoise: #2A9D8F;
+
+    /* Accents */
+    --muted-sand: #E9E4D9;
+    --soft-sage: #B4C5B9;
+    --light-terracotta: #E8B4A6;
+    --off-white: #F8F9FA;
+
+    /* Fonts */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-sub: 'Open Sans', sans-serif;
+    --font-body: 'Lora', serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--deep-black);
+    background-color: var(--off-white);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-primary);
+    color: var(--deep-black);
+}
+
+.sub-heading {
+    font-family: var(--font-sub);
+}
+
+/* --- 1. ANIMATIONS --- */
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered Text */
+.stagger-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.stagger-word.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Background Motion */
+.hero-bg-motion {
+    background: linear-gradient(120deg, var(--off-white), var(--muted-sand), var(--off-white));
+    background-size: 200% 200%;
+    animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Navigation Hover */
+.navbar-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-red);
+    transition: width 0.3s ease;
+}
+
+.navbar-link:hover::after {
+    width: 100%;
+}
+
+.navbar-link:hover {
+    color: var(--primary-red);
+}
+
+/* --- 2. CREATIVE BUTTONS --- */
+.button,
+.button-secondary {
+    border-radius: 2rem !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 1;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    /* Micro shadow base */
+}
+
+.button::before,
+.button-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: var(--deep-black);
+    /* Fill color */
+    z-index: -1;
+    transition: width 0.4s ease;
+}
+
+.button:hover::before,
+.button-secondary:hover::before {
+    width: 100%;
+}
+
+.button:hover,
+.button-secondary:hover {
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* Hover shadow */
+    transform: translateY(-1px);
+    /* Slight lift */
+}
+
+/* Text Shift on Hover */
+.button-text-item {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.button:hover .button-text-item,
+.button-secondary:hover .button-text-item {
+    transform: translateX(3px);
+}
+
+/* --- 3. COLOR ACCENTS --- */
+.section-divider {
+    border-top: 1px solid var(--muted-sand);
+}
+
+.highlight-text {
+    color: var(--artistic-turquoise);
+}
+
+.quote-block {
+    background-color: var(--light-terracotta);
+    opacity: 0.1;
+    /* Background tint */
+}
+
+/* --- 4. VISUAL ELEMENTS --- */
+.editorial-img {
+    filter: sepia(10%) contrast(1.1);
+    /* Editorial feel */
+    border-radius: 4px;
+}
+
+/* --- 5. MICRO-INTERACTIONS --- */
+.section-label:hover {
+    letter-spacing: 2px;
+    transition: letter-spacing 0.3s ease;
+    color: var(--primary-red);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 6. ACCESSIBILITY --- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
